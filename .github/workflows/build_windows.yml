@@ -5,6 +5,9 @@ on:
     branches: [ main, master ]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build-windows-exe:
     runs-on: windows-latest
@@ -36,3 +39,15 @@ jobs:
           name: AudiQ3_DiagCoding-Windows-x64
           path: dist/AudiQ3_DiagCoding.exe
           retention-days: 90
+
+      - name: Publicar en GitHub Releases (descarga directa)
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0-latest
+          name: "Audi Q3 (8U, 2013) - Diagnosis & Coding Windows"
+          body: |
+            Ejecutable portátil para Windows 10/11 (64 bits).
+            No requiere instalar Python ni dependencias adicionales.
+          files: dist/AudiQ3_DiagCoding.exe
+          prerelease: false
+          make_latest: true
