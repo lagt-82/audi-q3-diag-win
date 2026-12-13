@@ -1,0 +1,98 @@
+{
+  "vehicle": "Audi Q3 8U (2013) - PQ35 CAN 500kbps",
+  "modules": [
+    { "id": "01", "name": "01 - Motor (ECU)", "tx": "7E0", "rx": "7E8", "security_key": "27971" },
+    { "id": "03", "name": "03 - Frenos ABS / ESP", "tx": "713", "rx": "77D", "security_key": "40168" },
+    { "id": "08", "name": "08 - Climatronic", "tx": "746", "rx": "7B0", "security_key": "" },
+    { "id": "09", "name": "09 - Central Eléctrica (BCM)", "tx": "765", "rx": "7CF", "security_key": "31347" },
+    { "id": "10", "name": "10 - Ayuda Aparcamiento (Park Assist)", "tx": "750", "rx": "7BA", "security_key": "71679" },
+    { "id": "17", "name": "17 - Cuadro de Instrumentos", "tx": "714", "rx": "77E", "security_key": "13861" },
+    { "id": "19", "name": "19 - Gateway CAN", "tx": "710", "rx": "77A", "security_key": "" },
+    { "id": "52", "name": "52 - Puerta Acompañante", "tx": "74B", "rx": "7B5", "security_key": "" },
+    { "id": "5F", "name": "5F - Infotainment (MMI / RMC)", "tx": "767", "rx": "7D1", "security_key": "" }
+  ],
+  "quick_codings": [
+    {
+      "title": "[Cuadro 17] Barrido de agujas al dar contacto (Needle Sweep)",
+      "module_id": "17", "byte": 1, "bit": 0,
+      "description": "Recorrido completo de agujas RPM/velocidad al poner contacto."
+    },
+    {
+      "title": "[Cuadro 17] Cronómetro de vueltas (Lap Timer) + Temp. Aceite en FIS",
+      "module_id": "17", "byte": 1, "bit": 3,
+      "description": "Muestra cronómetro deportivo y temperatura real de aceite motor en el cuadro."
+    },
+    {
+      "title": "[Cuadro 17] Desactivar pitido de cinturón de seguridad",
+      "module_id": "17", "byte": 0, "bit": 2,
+      "description": "Elimina el aviso acústico del cinturón manteniendo el testigo luminoso."
+    },
+    {
+      "title": "[Luces 09] Luces de giro (Cornering Lights) mediante antinieblas",
+      "module_id": "09", "byte": 14, "bit": 7,
+      "description": "Enciende el antiniebla del lado del giro por debajo de 40 km/h."
+    },
+    {
+      "title": "[Luces 09] Atenuar luz diurna DRL al activar el intermitente",
+      "module_id": "09", "byte": 15, "bit": 3,
+      "description": "Reduce la intensidad del LED diurno del lado del intermitente."
+    },
+    {
+      "title": "[Luces 09] Pilotos traseros encendidos junto con luz diurna (DRL)",
+      "module_id": "09", "byte": 15, "bit": 6,
+      "description": "Mantiene encendidos los pilotos traseros LED durante el día."
+    },
+    {
+      "title": "[Seguridad 09] Parpadeo de luces de freno en frenada de emergencia",
+      "module_id": "09", "byte": 16, "bit": 1,
+      "description": "Parpadeo rápido de luces de freno en frenadas bruscas (>60 km/h)."
+    },
+    {
+      "title": "[Seguridad 09] Encendido automático de Warning tras frenada brusca",
+      "module_id": "09", "byte": 16, "bit": 2,
+      "description": "Activa los 4 intermitentes automáticamente al detenerse tras frenada de emergencia."
+    },
+    {
+      "title": "[Confort 09] Confirmación acústica (pitido) al cerrar con mando",
+      "module_id": "09", "byte": 5, "bit": 1,
+      "description": "Emite un breve toque acústico al bloquear las puertas con el mando."
+    },
+    {
+      "title": "[Confort 09] Cierre automático de cristales por lluvia (Rain Closing)",
+      "module_id": "09", "byte": 4, "bit": 6,
+      "description": "Cierra ventanillas y techo si el sensor detecta lluvia con el coche cerrado."
+    },
+    {
+      "title": "[Confort 09] Evitar barrido automático del limpia trasero en marcha atrás",
+      "module_id": "09", "byte": 21, "bit": 6,
+      "description": "Impide que el limpia trasero barra en seco al engranar R."
+    },
+    {
+      "title": "[Espejos 52] Bajada espejo acompañante al engranar marcha atrás (R)",
+      "module_id": "52", "byte": 4, "bit": 2,
+      "description": "Inclina el retrovisor derecho hacia el bordillo al poner R (selector en R)."
+    },
+    {
+      "title": "[Parking 10] Vista óptica (OPS) en pantalla para sensores traseros",
+      "module_id": "10", "byte": 0, "bit": 4,
+      "description": "Muestra el dibujo del Q3 y distancias en pantalla aunque solo lleve sensores traseros."
+    }
+  ],
+  "adaptations": [
+    {
+      "title": "[Infotainment 5F] Activar Menú Oculto Verde (Green Engineering Menu)",
+      "module_id": "5F", "did": "0506", "byte_len": 1,
+      "options": { "Desactivado (0)": "00", "Activado (1) [CAR + MENU]": "01" }
+    },
+    {
+      "title": "[Central Eléctrica 09] Destellos de intermitente confort (pulsación suave)",
+      "module_id": "09", "did": "051F", "byte_len": 1,
+      "options": { "3 destellos (Serie)": "03", "4 destellos": "04", "5 destellos": "05" }
+    },
+    {
+      "title": "[Frenos ABS 03] Retención del Asistente de Arranque en Pendiente (Hill Hold)",
+      "module_id": "03", "did": "053A", "byte_len": 1,
+      "options": { "Normal (Serie)": "00", "Temprano (suelta rápido)": "01", "Tardío (retiene más)": "02" }
+    }
+  ]
+}
